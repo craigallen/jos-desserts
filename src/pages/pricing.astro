@@ -1,0 +1,123 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SiteNav from '../components/SiteNav.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import PageHero from '../components/PageHero.astro';
+
+const TIERS = [
+  {
+    name: 'Classic',
+    price: '$45',
+    sub: 'starting price per dozen',
+    desc: 'Simple, elegant designs — perfect for gifts or casual celebrations.',
+    features: ['1–2 icing colors','Simple shapes & patterns','Standard cookie size','Ready in 5–7 business days'],
+    highlight: false,
+  },
+  {
+    name: 'Signature',
+    price: '$58',
+    sub: 'starting price per dozen',
+    desc: 'Multi-color designs with hand-drawn detail — our most popular tier.',
+    features: ['3–5 icing colors','Hand-drawn details & lettering','Standard or custom shapes','Ready in 7–10 business days'],
+    highlight: true,
+  },
+  {
+    name: 'Premium',
+    price: '$75',
+    sub: 'starting price per dozen',
+    desc: 'Complex, fully custom designs — logos, portraits, intricate patterns.',
+    features: ['Unlimited colors & details','Custom shapes & cutters','Logo or portrait recreation','Ready in 10–14 business days'],
+    highlight: false,
+  },
+];
+
+const NOTES = [
+  ['Minimum order', '1 dozen (12 cookies) per design'],
+  ['Deposit',       '50% required at time of booking to secure your date'],
+  ['Rush orders',   'Available for an additional fee — contact us to check availability'],
+  ['Shipping',      'Local pickup in Warminster, PA; limited seasonal shipping available'],
+  ['Custom quotes', 'Large orders (6+ dozen) or specialty requests receive a custom quote'],
+];
+---
+
+<Layout title="Pricing — Jo's Desserts">
+  <SiteNav activePage="pricing" />
+  <PageHero title="Pricing" eyebrow="Simple, Transparent Pricing" />
+
+  <!-- Intro -->
+  <section class="section-pad" style="background:var(--warm);padding:72px 0 56px;">
+    <div style="max-width:680px;margin:0 auto;text-align:center;padding:0 24px;">
+      <p class="eyebrow">how it works</p>
+      <h2 class="section-title">Every order is custom</h2>
+      <p style="font-size:15.5px;color:var(--muted);line-height:1.75;margin-top:18px;">
+        Pricing is based on design complexity, quantity, and decoration style. The tiers below are starting points — contact us for an exact quote on your order.
+      </p>
+    </div>
+  </section>
+
+  <!-- Pricing tiers -->
+  <section class="section-pad" style="background:var(--warm-g);padding:0 0 84px;">
+    <div style="max-width:1100px;margin:0 auto;padding:0 clamp(24px,5vw,56px);">
+      <div class="tiers-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:stretch;">
+        {TIERS.map(({ name, price, sub, desc, features, highlight }) => (
+          <div class={`tier-card${highlight ? ' highlight' : ''}`}>
+            {highlight && (
+              <div style="position:absolute;top:-1px;left:50%;transform:translateX(-50%);background:#fff;color:var(--teal);font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:4px 14px;border-radius:0 0 6px 6px;white-space:nowrap;">Most Popular</div>
+            )}
+            <p style={`font-size:13px;font-weight:600;letter-spacing:1px;text-transform:uppercase;font-family:var(--sans);margin-bottom:14px;color:${highlight ? 'rgba(157,216,224,.9)' : 'var(--muted)'};`}>{name}</p>
+            <div style="display:flex;align-items:baseline;gap:6px;margin-bottom:4px;">
+              <span style={`font-family:var(--serif);font-size:48px;font-weight:600;line-height:1;color:${highlight ? '#fff' : 'var(--dark)'};`}>{price}</span>
+            </div>
+            <p style={`font-size:12px;margin-bottom:20px;color:${highlight ? 'rgba(157,216,224,.75)' : 'var(--muted)'};`}>{sub}</p>
+            <p style={`font-size:14px;line-height:1.65;margin-bottom:28px;color:${highlight ? 'rgba(255,255,255,.82)' : '#545c5c'};`}>{desc}</p>
+            <div style="display:flex;flex-direction:column;gap:10px;flex:1;">
+              {features.map(f => (
+                <div style="display:flex;gap:10px;align-items:flex-start;">
+                  <span style={`color:${highlight ? 'var(--teal-light)' : 'var(--teal)'};margin-top:1px;flex-shrink:0;`}>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15">
+                      <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                  </span>
+                  <span style={`font-size:13.5px;line-height:1.5;color:${highlight ? 'rgba(255,255,255,.88)' : '#454e4e'};`}>{f}</span>
+                </div>
+              ))}
+            </div>
+            <a href="/contact" class={`tier-btn${highlight ? ' on-teal' : ''}`}>Get a Quote →</a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Order details -->
+  <section class="section-pad" style="background:#fff;padding:72px 0;">
+    <div style="max-width:760px;margin:0 auto;padding:0 clamp(24px,5vw,56px);">
+      <p class="eyebrow">good to know</p>
+      <h2 class="section-title">Order Details</h2>
+      <div style="margin-top:36px;">
+        {NOTES.map(([label, val], i) => (
+          <div class="note-row" style={`display:grid;grid-template-columns:180px 1fr;gap:24px;padding:18px 0;align-items:center;${i < NOTES.length - 1 ? 'border-bottom:1px solid var(--border);' : ''}`}>
+            <span style="font-size:13px;font-weight:600;color:var(--dark);">{label}</span>
+            <span style="font-size:14px;color:var(--muted);line-height:1.6;">{val}</span>
+          </div>
+        ))}
+      </div>
+      <div style="margin-top:44px;display:flex;gap:12px;flex-wrap:wrap;">
+        <a href="/contact" class="btn-teal">Request a Custom Quote</a>
+        <a href="/faq"     class="btn-outline">Read the FAQ</a>
+      </div>
+    </div>
+  </section>
+
+  <SiteFooter />
+</Layout>
+
+<style>
+  @media (max-width: 980px) {
+    .tiers-grid { grid-template-columns: 1fr 1fr !important; }
+    .tier-card.highlight { margin-top: 0 !important; }
+  }
+  @media (max-width: 680px) {
+    .tiers-grid { grid-template-columns: 1fr !important; gap: 24px !important; }
+  }
+</style>

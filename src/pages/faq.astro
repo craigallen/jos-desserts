@@ -1,0 +1,87 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SiteNav from '../components/SiteNav.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import PageHero from '../components/PageHero.astro';
+
+const FAQS = [
+  {
+    category: 'Ordering',
+    items: [
+      { q: 'How do I place an order?', a: "Fill out our contact form, send us a DM on Instagram, or reach out via email. We'll get back to you within 1–2 business days to confirm details, discuss your design, and collect a 50% deposit to hold your date." },
+      { q: 'How far in advance should I order?', a: 'We recommend ordering at least 2–3 weeks in advance for standard orders. During busy seasons (holidays, graduation, spring weddings), we often book up 4–6 weeks out, so earlier is always better.' },
+      { q: 'What is the minimum order?', a: 'Our minimum is 1 dozen (12 cookies) per design. For large events, we offer discounts on orders of 6+ dozen — contact us for a custom quote.' },
+      { q: 'What payment methods do you accept?', a: 'We accept Venmo, Zelle, and cash. A 50% non-refundable deposit is required at time of booking to secure your date, with the remaining balance due at pickup.' },
+    ],
+  },
+  {
+    category: 'Design',
+    items: [
+      { q: 'Can you recreate a specific design?', a: "Yes! Send us reference photos or inspiration images and we'll do our best to recreate them. For logos or complex artwork, vector files (SVG, PDF) or high-resolution PNGs work best." },
+      { q: 'Can I mix different designs in one order?', a: 'Absolutely. Many customers order an assortment — for example, a mix of birthday-themed shapes. Each unique design within the order counts separately toward the minimum of 1 dozen per design.' },
+      { q: 'Do you offer paint-your-own cookie kits?', a: 'Yes! Our paint-your-own kits are perfect for parties, date nights, and family activities. Kits come with pre-baked cookies, icing colors, and a brush. Contact us to add them to your order.' },
+    ],
+  },
+  {
+    category: 'Pickup & Delivery',
+    items: [
+      { q: 'Where do I pick up my order?', a: 'We are based in Warminster, PA. Exact pickup address and instructions are provided when your order is confirmed.' },
+      { q: 'Do you offer shipping?', a: 'We currently offer local pickup only. Limited seasonal shipping may be available during certain times of year — contact us to inquire.' },
+      { q: 'How should I store my cookies?', a: 'Store cookies in the provided box at room temperature, away from direct sunlight. Cookies are best consumed within 7–10 days of pickup. Do not refrigerate, as this affects the icing.' },
+    ],
+  },
+  {
+    category: 'Product Details',
+    items: [
+      { q: 'What flavors are available?', a: 'Our standard flavors include classic sugar, lemon, vanilla almond, and funfetti. Additional seasonal flavors may be available — ask us when you order!' },
+      { q: 'Are your cookies nut-free or allergen-friendly?', a: 'We bake in a home kitchen that handles tree nuts and other common allergens. We cannot guarantee a nut-free environment. If you have a severe allergy, please reach out before ordering so we can discuss your options.' },
+    ],
+  },
+];
+---
+
+<Layout title="FAQ — Jo's Desserts">
+  <SiteNav activePage="faq" />
+  <PageHero title="Frequently Asked Questions" eyebrow="FAQ" />
+
+  <section class="section-pad" style="background:var(--warm);padding:84px 0;">
+    <div style="max-width:840px;margin:0 auto;padding:0 clamp(24px,5vw,56px);">
+
+      {FAQS.map(({ category, items }) => (
+        <div style="margin-bottom:56px;">
+          <div style="display:flex;align-items:center;gap:16px;margin-bottom:4px;">
+            <h2 style="font-family:var(--serif);font-size:clamp(22px,2.5vw,30px);font-weight:600;color:var(--teal);white-space:nowrap;">{category}</h2>
+            <div style="flex:1;height:1px;background:var(--border);"></div>
+          </div>
+          <div>
+            {items.map(({ q, a }) => (
+              <details>
+                <summary>
+                  <span class="faq-q">{q}</span>
+                  <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="18" height="18">
+                    <polyline points="6 9 12 15 18 9"/>
+                  </svg>
+                </summary>
+                <div class="faq-answer">
+                  <p>{a}</p>
+                </div>
+              </details>
+            ))}
+          </div>
+        </div>
+      ))}
+
+      <!-- Still have questions -->
+      <div class="cta-split" style="margin-top:24px;background:var(--warm-g);border-radius:10px;padding:36px 32px;display:flex;justify-content:space-between;align-items:center;gap:24px;border:1px solid var(--border);">
+        <div>
+          <h3 style="font-family:var(--serif);font-size:22px;font-weight:600;color:var(--dark);margin-bottom:6px;">Still have questions?</h3>
+          <p style="font-size:14px;color:var(--muted);">We're happy to help — reach out any time.</p>
+        </div>
+        <a href="/contact" class="btn-teal" style="white-space:nowrap;">Contact Us →</a>
+      </div>
+
+    </div>
+  </section>
+
+  <SiteFooter />
+</Layout>

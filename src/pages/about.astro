@@ -1,0 +1,79 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SiteNav from '../components/SiteNav.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import PageHero from '../components/PageHero.astro';
+
+const vals = [
+  { n: '01', title: 'Quality Ingredients',  desc: 'Every cookie is made from scratch using only the finest ingredients — no mixes, no shortcuts, ever.' },
+  { n: '02', title: 'Personalized Service', desc: 'We work one-on-one with every client to bring their vision to life, from concept to the finished cookie.' },
+  { n: '03', title: 'Local with Love',       desc: 'Proudly based in Warminster, PA — serving our community and the surrounding area with every sweet order.' },
+];
+---
+
+<Layout title="About — Jo's Desserts">
+  <SiteNav activePage="about" />
+  <PageHero title="About Jo's Desserts" eyebrow="Our Story" />
+
+  <!-- Story section -->
+  <section class="section-pad" style="background:var(--warm);padding:88px 0;">
+    <div class="container about-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;">
+
+      <!-- Photo placeholder -->
+      <div style="border-radius:10px;overflow:hidden;aspect-ratio:4/5;background:linear-gradient(145deg,#d8e8e0,#b8d0c8);display:flex;align-items:flex-end;padding:16px;">
+        <span style="font-size:11px;color:rgba(0,0,0,.2);letter-spacing:.5px;">📷 photo of Jo</span>
+      </div>
+
+      <!-- Text -->
+      <div>
+        <p class="eyebrow">Hi, I'm Jo!</p>
+        <h2 style="font-family:var(--serif);font-size:clamp(30px,3.5vw,46px);font-weight:600;color:var(--dark);line-height:1.1;margin-bottom:24px;text-wrap:balance;">
+          Baking memories,<br>one cookie at a time
+        </h2>
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <p style="font-size:15.5px;color:#454e4e;line-height:1.75;">At Jo's Desserts, I make custom sugar cookies for birthday parties, weddings, holidays, and more — right here in Warminster, PA. Every cookie is baked from scratch, hand-decorated, and thoughtfully designed to match your theme, colors, and occasion.</p>
+          <p style="font-size:15.5px;color:#454e4e;line-height:1.75;">Whether you're celebrating a milestone, hosting a party, or sending a sweet gift, my cookies add a personal, beautiful touch to any event. I believe the details matter — from the flavor to the final brushstroke of icing.</p>
+          <p style="font-size:15.5px;color:#454e4e;line-height:1.75;">With local pickup in Warminster, it's never been easier to make life's moments a little sweeter.</p>
+        </div>
+        <div style="margin-top:36px;display:flex;gap:12px;flex-wrap:wrap;">
+          <a href="/contact" class="btn-teal">Place an Order</a>
+          <a href="/pricing" class="btn-outline">View Pricing</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Values section -->
+  <section class="section-pad" style="background:var(--warm-g);padding:84px 0;">
+    <div class="container">
+      <div style="text-align:center;margin-bottom:52px;">
+        <p class="eyebrow">what we stand for</p>
+        <h2 class="section-title">The Jo's Desserts Difference</h2>
+      </div>
+      <div class="grid-3" style="display:grid;grid-template-columns:repeat(3,1fr);gap:28px;">
+        {vals.map(({ n, title, desc }) => (
+          <div style="background:#fff;border-radius:8px;padding:32px 28px;border:1px solid var(--border);">
+            <div style="font-family:var(--serif);font-size:clamp(32px,4vw,48px);font-weight:300;color:var(--teal);opacity:.4;margin-bottom:14px;line-height:1;">{n}</div>
+            <h3 style="font-family:var(--serif);font-size:20px;font-weight:600;color:var(--dark);margin-bottom:12px;">{title}</h3>
+            <p style="font-size:14px;color:var(--muted);line-height:1.72;">{desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA band -->
+  <section style="background:var(--teal);padding:72px clamp(24px,5vw,56px);text-align:center;">
+    <p style="font-size:11px;letter-spacing:3px;text-transform:uppercase;color:rgba(157,216,224,.9);margin-bottom:12px;">let's create something sweet</p>
+    <h2 style="font-family:var(--serif);font-size:clamp(28px,3.5vw,44px);font-weight:600;color:#fff;text-wrap:balance;max-width:600px;margin:0 auto 28px;">Ready to Order Your Custom Cookies?</h2>
+    <a href="/contact" class="btn-white">Get in Touch →</a>
+  </section>
+
+  <SiteFooter />
+</Layout>
+
+<style>
+  @media (max-width: 680px) {
+    .grid-3 { grid-template-columns: 1fr !important; }
+  }
+</style>

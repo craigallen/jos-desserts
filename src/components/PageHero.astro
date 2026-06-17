@@ -1,0 +1,21 @@
+---
+interface Props {
+  title: string;
+  eyebrow?: string;
+}
+const { title, eyebrow } = Astro.props;
+
+const bokeh = [
+  [80,60,140],[350,140,120],[600,70,170],[800,220,130],[150,280,90],[680,30,80],
+] as [number,number,number][];
+---
+
+<div class="page-hero">
+  {bokeh.map(([x,y,s]) => (
+    <div style={`position:absolute;border-radius:50%;background:#fff;opacity:.034;width:${s}px;height:${s}px;left:${x}px;top:${y}px;pointer-events:none;`}></div>
+  ))}
+  <div style="text-align:center;position:relative;z-index:1;padding:0 24px;padding-top:68px;">
+    {eyebrow && <p style="font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#80d0dc;margin-bottom:14px;font-family:var(--sans);">{eyebrow}</p>}
+    <h1 style="font-family:var(--serif);font-size:clamp(36px,5vw,56px);font-weight:600;color:#fff;line-height:1.1;text-wrap:balance;">{title}</h1>
+  </div>
+</div>

@@ -1,0 +1,168 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SiteNav from '../components/SiteNav.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import PageHero from '../components/PageHero.astro';
+
+const EVENT_TYPES = ['Birthday Party','Wedding / Bridal Shower','Baby Shower','Graduation','Holiday','Corporate / Branded','Other'];
+const QUANTITIES  = ['1–2 dozen','3–5 dozen','6–10 dozen','10+ dozen'];
+---
+
+<Layout title="Contact — Jo's Desserts">
+  <SiteNav activePage="contact" />
+  <PageHero title="Get in Touch" eyebrow="Contact Us" />
+
+  <section class="section-pad" style="background:var(--warm);padding:84px 0;">
+    <div class="container contact-grid" style="display:grid;grid-template-columns:1.35fr 1fr;gap:64px;align-items:start;">
+
+      <!-- Form -->
+      <div>
+        <p class="eyebrow">place an order or ask a question</p>
+        <h2 style="font-family:var(--serif);font-size:clamp(26px,3vw,38px);font-weight:600;color:var(--dark);margin-bottom:32px;text-wrap:balance;">Tell us about your event</h2>
+
+        <!-- Success state (hidden by default) -->
+        <div id="form-success" style="display:none;background:var(--warm-g);border-radius:8px;padding:36px 32px;border:1px solid var(--border);text-align:center;">
+          <div style="font-size:36px;margin-bottom:14px;">🍪</div>
+          <h3 style="font-family:var(--serif);font-size:22px;font-weight:600;color:var(--dark);margin-bottom:8px;">Thanks for reaching out!</h3>
+          <p style="font-size:14px;color:var(--muted);line-height:1.7;">We'll be in touch within 1–2 business days to discuss your order. We can't wait to create something sweet for you!</p>
+        </div>
+
+        <form id="contact-form" style="display:flex;flex-direction:column;gap:20px;" novalidate>
+          <div class="fields-2" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+            <div>
+              <label class="form-label">Your Name</label>
+              <input class="form-input" type="text" placeholder="Joanna Smith" required>
+            </div>
+            <div>
+              <label class="form-label">Email Address</label>
+              <input class="form-input" type="email" placeholder="joanna@example.com" required>
+            </div>
+          </div>
+          <div class="fields-2" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+            <div>
+              <label class="form-label">Phone Number</label>
+              <input class="form-input" type="tel" placeholder="(215) 555-0100">
+            </div>
+            <div>
+              <label class="form-label">Event Date</label>
+              <input class="form-input" type="date">
+            </div>
+          </div>
+          <div class="fields-2" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+            <div>
+              <label class="form-label">Event Type</label>
+              <select class="form-input">
+                <option value="">Select event type…</option>
+                {EVENT_TYPES.map(o => <option value={o}>{o}</option>)}
+              </select>
+            </div>
+            <div>
+              <label class="form-label">Estimated Quantity</label>
+              <select class="form-input">
+                <option value="">Select quantity…</option>
+                {QUANTITIES.map(o => <option value={o}>{o}</option>)}
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="form-label">Design Details &amp; Message</label>
+            <textarea class="form-input" rows="5" placeholder="Tell us about your vision — colors, theme, any inspiration images you'd like to share, or any questions you have!"></textarea>
+          </div>
+          <button type="submit" class="btn-submit">Send Message →</button>
+          <p style="font-size:12px;color:var(--muted);text-align:center;">We respond within 1–2 business days</p>
+        </form>
+      </div>
+
+      <!-- Info panel -->
+      <div class="info-panel" style="display:flex;flex-direction:column;padding-top:10px;">
+        <h3 style="font-family:var(--serif);font-size:22px;font-weight:600;color:var(--dark);margin-bottom:28px;">Contact Info</h3>
+
+        <div style="display:flex;flex-direction:column;gap:22px;margin-bottom:40px;">
+          <!-- Location -->
+          <div style="display:flex;gap:14px;align-items:flex-start;">
+            <div style="width:36px;height:36px;border-radius:50%;background:rgba(45,110,126,.1);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="16" height="16">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+              </svg>
+            </div>
+            <div>
+              <p style="font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px;">Location</p>
+              <p style="font-size:14px;color:var(--dark);line-height:1.55;">Warminster, PA<br>Pickup by appointment</p>
+            </div>
+          </div>
+          <!-- Response time -->
+          <div style="display:flex;gap:14px;align-items:flex-start;">
+            <div style="width:36px;height:36px;border-radius:50%;background:rgba(45,110,126,.1);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="16" height="16">
+                <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+              </svg>
+            </div>
+            <div>
+              <p style="font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px;">Response Time</p>
+              <p style="font-size:14px;color:var(--dark);line-height:1.55;">We reply within 1–2 business days</p>
+            </div>
+          </div>
+          <!-- Instagram -->
+          <div style="display:flex;gap:14px;align-items:flex-start;">
+            <div style="width:36px;height:36px;border-radius:50%;background:rgba(45,110,126,.1);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="16" height="16">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+              </svg>
+            </div>
+            <div>
+              <p style="font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px;">Also reach us on Instagram</p>
+              <p style="font-size:14px;color:var(--dark);line-height:1.55;">@josdesserts</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Social links -->
+        <div style="border-top:1px solid var(--border);padding-top:32px;">
+          <p style="font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:14px;">Follow Along</p>
+          <div style="display:flex;gap:10px;">
+            <a href="#" aria-label="Facebook" class="contact-social">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="15" height="15">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+              </svg>
+            </a>
+            <a href="#" aria-label="Instagram" class="contact-social">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="15" height="15">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick links -->
+        <div style="margin-top:32px;background:var(--warm-g);border-radius:8px;padding:22px 24px;border:1px solid var(--border);">
+          <p style="font-size:13px;font-weight:600;color:var(--dark);margin-bottom:14px;">Before you reach out…</p>
+          <div style="display:flex;flex-direction:column;gap:9px;">
+            <a href="/pricing" class="link-teal">View pricing →</a>
+            <a href="/faq"     class="link-teal">Read the FAQ →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <SiteFooter />
+</Layout>
+
+<script>
+const form    = document.getElementById('contact-form') as HTMLFormElement;
+const success = document.getElementById('form-success')!;
+
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  form.style.display = 'none';
+  success.style.display = 'block';
+});
+</script>
+
+<style>
+  @media (max-width: 680px) {
+    .fields-2 { grid-template-columns: 1fr !important; }
+  }
+</style>

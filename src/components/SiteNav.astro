@@ -1,0 +1,84 @@
+---
+interface Props {
+  activePage?: string;
+}
+const { activePage = '' } = Astro.props;
+
+const links = [
+  { label: 'About',   href: '/about' },
+  { label: 'Cookies', href: '/contact' },
+  { label: 'Pricing', href: '/pricing' },
+  { label: 'FAQ',     href: '/faq' },
+  { label: 'Contact', href: '/contact' },
+];
+
+const isActive = (label: string) =>
+  !!activePage && label.toLowerCase() === activePage.toLowerCase();
+---
+
+<nav id="site-nav">
+  <a href="/" class="nav-logo">Jo's Desserts</a>
+
+  <div class="nav-links">
+    {links.map(({ label, href }) => (
+      <a href={href} class={`nav-link${isActive(label) ? ' active' : ''}`}>{label}</a>
+    ))}
+    <a href="/contact" class="nav-cta">Order Now</a>
+  </div>
+
+  <button id="nav-burger" class="nav-burger" aria-label="Open menu" aria-expanded="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" width="26" height="26">
+      <line x1="3" y1="7" x2="21" y2="7"/>
+      <line x1="3" y1="12" x2="21" y2="12"/>
+      <line x1="3" y1="17" x2="21" y2="17"/>
+    </svg>
+  </button>
+</nav>
+
+<div id="nav-scrim" class="nav-scrim"></div>
+<div id="nav-drawer" class="nav-drawer">
+  {links.map(({ label, href }) => (
+    <a href={href} class={`drawer-link${isActive(label) ? ' active' : ''}`}>{label}</a>
+  ))}
+  <a href="/contact" class="drawer-cta">Order Now</a>
+</div>
+
+<script>
+const nav    = document.getElementById('site-nav')!;
+const burger = document.getElementById('nav-burger')!;
+const drawer = document.getElementById('nav-drawer')!;
+const scrim  = document.getElementById('nav-scrim')!;
+
+const BURGER_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" width="26" height="26"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>`;
+const CLOSE_SVG  = `<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" width="26" height="26"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>`;
+
+function updateScroll() {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+}
+window.addEventListener('scroll', updateScroll, { passive: true });
+updateScroll();
+
+function openDrawer() {
+  drawer.classList.add('open');
+  scrim.classList.add('open');
+  nav.classList.add('menu-open');
+  document.body.style.overflow = 'hidden';
+  burger.setAttribute('aria-expanded', 'true');
+  burger.innerHTML = CLOSE_SVG;
+}
+
+function closeDrawer() {
+  drawer.classList.remove('open');
+  scrim.classList.remove('open');
+  nav.classList.remove('menu-open');
+  document.body.style.overflow = '';
+  burger.setAttribute('aria-expanded', 'false');
+  burger.innerHTML = BURGER_SVG;
+}
+
+burger.addEventListener('click', () => {
+  drawer.classList.contains('open') ? closeDrawer() : openDrawer();
+});
+scrim.addEventListener('click', closeDrawer);
+drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', closeDrawer));
+</script>

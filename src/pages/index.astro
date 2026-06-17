@@ -1,0 +1,228 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SiteNav from '../components/SiteNav.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+
+const CATS = [
+  { label: 'Baby Shower',    sub: 'Adorable for new arrivals',      bg: 'linear-gradient(145deg,#f0d8e2,#e2c6d2)' },
+  { label: 'Birthday Party', sub: 'Fun & colorful for all ages',    bg: 'linear-gradient(145deg,#ceecd8,#bcd8c8)' },
+  { label: 'Bridal Shower',  sub: 'Elegant for your special day',   bg: 'linear-gradient(145deg,#e2d4ee,#cec2dc)' },
+  { label: 'Graduation',     sub: 'Celebrate the class of 2025',    bg: 'linear-gradient(145deg,#eee8d0,#dcd4bc)' },
+  { label: 'Holiday',        sub: 'Seasonal gifts & gatherings',    bg: 'linear-gradient(145deg,#d4dcea,#c2cad8)' },
+  { label: 'Company Logo',   sub: 'Branded treats for your team',   bg: 'linear-gradient(145deg,#e8dcd0,#d6cabc)' },
+];
+
+const REVIEWS = [
+  { name: 'Kelly G.',    date: 'Sep 12, 2025', quote: "Joanna is an absolute pleasure to work with. We've purchased cookies on multiple occasions — beautiful and delicious every time!" },
+  { name: 'Brittany M.', date: 'Aug 6, 2025',  quote: "I've lost count of how many times I've ordered from Jo's. They are my absolute favorite teacher gift to give — always stunning." },
+  { name: 'Craig A.',    date: 'Sep 14, 2025', quote: "Jo's cookies are the best! She creates amazing designs that are equally as delicious. My kids love the paint-your-own cookie kits!" },
+];
+---
+
+<Layout title="Jo's Desserts — Custom Sugar Cookies in Warminster, PA">
+  <SiteNav />
+
+  <!-- ── Hero ── -->
+  <section style="position:relative;height:100svh;min-height:580px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(ellipse at 68% 32%,rgba(58,138,158,.20) 0%,transparent 58%),radial-gradient(ellipse at 22% 72%,rgba(45,110,126,.14) 0%,transparent 52%),linear-gradient(140deg,#182c30 0%,#21383e 38%,#1b2f36 65%,#273e46 100%);">
+    <!-- bokeh -->
+    {([[110,70,180],[390,170,150],[670,85,210],[840,305,155],[165,415,105],[710,48,88],[490,340,155],[55,295,78],[950,200,130],[300,500,100]] as [number,number,number][]).map(([x,y,s]) => (
+      <div style={`position:absolute;border-radius:50%;background:#fff;opacity:.038;width:${s}px;height:${s}px;left:${x}px;top:${y}px;pointer-events:none;`}></div>
+    ))}
+
+    <!-- frosted card -->
+    <div class="hero-card" style="text-align:center;padding:40px 52px;background:rgba(255,255,255,0.19);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-radius:12px;border:1px solid rgba(255,255,255,0.18);max-width:560px;width:calc(100% - 32px);position:relative;z-index:1;">
+      <p class="eyebrow light">Custom Sugar Cookies · Warminster, PA</p>
+      <h1 class="hero-h1" style="font-family:var(--serif);font-size:clamp(36px,5vw,56px);font-weight:600;color:#fff;line-height:1.1;margin-bottom:28px;text-wrap:balance;">
+        Deliciously Decorated<br>for Every Occasion
+      </h1>
+      <div class="hero-btns" style="display:flex;gap:10px;justify-content:center;">
+        <a href="/contact" class="btn-teal">Order Custom Cookies</a>
+        <a href="/about"   class="btn-outline-white">About Jo's</a>
+      </div>
+    </div>
+
+    <!-- scroll indicator -->
+    <div class="scroll-indicator" style="position:absolute;bottom:28px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;color:rgba(255,255,255,.38);font-size:10px;letter-spacing:2.5px;text-transform:uppercase;">
+      <span>scroll</span>
+      <div style="width:1px;height:34px;background:linear-gradient(to bottom,rgba(255,255,255,.35),transparent);"></div>
+    </div>
+  </section>
+
+  <!-- ── Accent stripe ── -->
+  <div style="height:3px;background:linear-gradient(to right,var(--dark),var(--teal),#7acad8,var(--teal),var(--dark));"></div>
+
+  <!-- ── Categories ── -->
+  <section class="section-pad" style="background:var(--warm);padding:80px 0;">
+    <div class="container">
+      <div class="head-row" style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:28px;">
+        <div>
+          <p class="eyebrow">shop by occasion</p>
+          <h2 class="section-title">Cookies for Every Event</h2>
+        </div>
+        <a href="/contact" class="link-teal" style="white-space:nowrap;">View all types →</a>
+      </div>
+      <div id="cat-strip" class="hscroll" style="display:flex;gap:14px;overflow-x:auto;padding-bottom:6px;cursor:grab;">
+        {CATS.map(({ label, sub, bg }) => (
+          <a href="/contact" class="cat-card">
+            <div class="cat-img" style={`background:${bg};`}>
+              <span style="font-size:10px;color:rgba(0,0,0,.18);letter-spacing:.5px;">photo</span>
+            </div>
+            <div style="padding:11px 13px 13px;">
+              <p class="cat-name">{label}</p>
+              <p class="cat-sub">{sub}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Features ── -->
+  <section class="section-pad" style="background:var(--teal);padding:84px 0;">
+    <div class="container" style="text-align:center;">
+      <p class="eyebrow light">the Jo's difference</p>
+      <h2 class="section-title light">Why Choose Jo's Desserts?</h2>
+      <div class="grid-3" style="display:grid;grid-template-columns:repeat(3,1fr);gap:52px;margin-top:52px;">
+
+        <div class="feature-item">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="22" height="22">
+              <path d="M12 3v1M12 20v1M3 12H4M20 12h1M5.636 5.636l.707.707M17.657 17.657l.707.707M5.636 18.364l.707-.707M17.657 6.343l.707-.707"/>
+              <circle cx="12" cy="12" r="4"/>
+            </svg>
+          </div>
+          <div>
+            <h3 style="font-family:var(--serif);font-size:17px;font-weight:600;color:#fff;margin-bottom:10px;">Personalized Designs</h3>
+            <p style="font-size:14px;color:rgba(157,216,224,.88);line-height:1.72;">Every cookie is made to match your event theme, color palette, and vision — no two orders are alike.</p>
+          </div>
+        </div>
+
+        <div class="feature-item">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="22" height="22">
+              <path d="M2 22c5-1 9-5 10-10 1-5-1-9-1-9s-4 2-5 7c-1 4 0 8 0 8"/>
+              <path d="M2 22s3-1 6-4"/>
+              <path d="M15 7c3 0 7 2 7 7s-4 7-7 7"/>
+            </svg>
+          </div>
+          <div>
+            <h3 style="font-family:var(--serif);font-size:17px;font-weight:600;color:#fff;margin-bottom:10px;">Baked From Scratch</h3>
+            <p style="font-size:14px;color:rgba(157,216,224,.88);line-height:1.72;">Fresh, quality ingredients — no mixes, no shortcuts. You taste the difference in every single bite.</p>
+          </div>
+        </div>
+
+        <div class="feature-item">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0" width="22" height="22" style="opacity:.9;">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+          </div>
+          <div>
+            <h3 style="font-family:var(--serif);font-size:17px;font-weight:600;color:#fff;margin-bottom:10px;">For Every Occasion</h3>
+            <p style="font-size:14px;color:rgba(157,216,224,.88);line-height:1.72;">Birthdays, weddings, baby showers, holidays, corporate events — if you're celebrating, we've got a cookie for it.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Reviews ── -->
+  <section class="section-pad" style="background:#fff;padding:84px 0;">
+    <div class="container">
+      <div style="margin-bottom:36px;">
+        <p class="eyebrow">what customers say</p>
+        <div class="head-row" style="display:flex;justify-content:space-between;align-items:flex-end;">
+          <h2 class="section-title">Happy Customers</h2>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="color:var(--gold);font-size:18px;letter-spacing:1px;">★★★★★</span>
+            <span style="font-size:13px;color:var(--muted);">5.0 · Google Reviews</span>
+          </div>
+        </div>
+      </div>
+      <div class="reviews-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px;">
+        {REVIEWS.map(({ name, date, quote }) => (
+          <div class="review-card">
+            <div style="position:absolute;top:22px;right:22px;">
+              <svg viewBox="0 0 24 24" width="15" height="15">
+                <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+                <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+                <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+              </svg>
+            </div>
+            <span style="color:var(--gold);font-size:14px;letter-spacing:1px;display:block;margin-bottom:14px;">★★★★★</span>
+            <p style="font-size:14px;color:#545c5c;line-height:1.72;font-style:italic;margin-bottom:20px;">"{quote}"</p>
+            <p style="font-size:13px;font-weight:600;color:var(--dark);">{name}</p>
+            <p style="font-size:11px;color:var(--muted);margin-top:3px;">{date} · Verified Google Review</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ── How to Order ── -->
+  <section class="section-pad" style="background:var(--warm-g);padding:84px 0;">
+    <div class="container" style="text-align:center;">
+      <p class="eyebrow">get started</p>
+      <h2 class="section-title">Ordering is Simple</h2>
+
+      <!-- Desktop: horizontal -->
+      <div class="steps-desktop" style="display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:52px 0;position:relative;">
+        <div style="position:absolute;top:24px;left:calc(16.666% + 18px);right:calc(16.666% + 18px);border-top:1.5px dashed #c4bcb4;pointer-events:none;"></div>
+        {[
+          ['01','Choose Your Design',   'Pick a theme, colors, and shapes that match your event perfectly.'],
+          ['02','Customize Your Order', 'Select flavors, quantities, and any personalized details.'],
+          ['03','Pick Up Fresh Cookies','Your freshly baked cookies will be ready for pickup in Warminster.'],
+        ].map(([n,title,desc]) => (
+          <div style="text-align:center;padding:0 32px;">
+            <div style="width:48px;height:48px;border-radius:50%;background:var(--teal);color:#fff;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center;margin:0 auto 18px;position:relative;z-index:1;">{n}</div>
+            <h3 style="font-family:var(--serif);font-size:17px;font-weight:600;color:var(--dark);margin-bottom:10px;">{title}</h3>
+            <p style="font-size:13.5px;color:var(--muted);line-height:1.7;">{desc}</p>
+          </div>
+        ))}
+      </div>
+
+      <!-- Mobile: vertical timeline -->
+      <div class="steps-mobile" style="margin:36px 0 32px;position:relative;text-align:left;">
+        <div style="position:absolute;left:23px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--teal),rgba(45,110,126,.15));border-radius:1px;pointer-events:none;"></div>
+        {[
+          ['01','Choose Your Design',   'Pick a theme, colors, and shapes that match your event perfectly.'],
+          ['02','Customize Your Order', 'Select flavors, quantities, and any personalized details.'],
+          ['03','Pick Up Fresh Cookies','Your freshly baked cookies will be ready for pickup in Warminster.'],
+        ].map(([n,title,desc], i) => (
+          <div style={`display:flex;gap:20px;align-items:flex-start;${i < 2 ? 'padding-bottom:32px;' : ''}`}>
+            <div style="width:48px;height:48px;border-radius:50%;background:var(--teal);color:#fff;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;position:relative;z-index:1;box-shadow:0 0 0 4px var(--warm-g);">{n}</div>
+            <div style="padding-top:10px;">
+              <h3 style="font-family:var(--serif);font-size:16px;font-weight:600;color:var(--dark);margin-bottom:6px;">{title}</h3>
+              <p style="font-size:13.5px;color:var(--muted);line-height:1.7;">{desc}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <a href="/contact" class="btn-teal lg">Order Custom Cookies</a>
+    </div>
+  </section>
+
+  <SiteFooter />
+</Layout>
+
+<script>
+const strip = document.getElementById('cat-strip')!;
+let isDown = false, startX = 0, sl = 0;
+strip.addEventListener('mousedown', e => { isDown = true; startX = e.pageX - strip.offsetLeft; sl = strip.scrollLeft; strip.style.cursor = 'grabbing'; });
+strip.addEventListener('mouseup', () => { isDown = false; strip.style.cursor = 'grab'; });
+strip.addEventListener('mouseleave', () => { isDown = false; strip.style.cursor = 'grab'; });
+strip.addEventListener('mousemove', e => { if (!isDown) return; e.preventDefault(); strip.scrollLeft = sl - (e.pageX - strip.offsetLeft - startX) * 1.2; });
+</script>
+
+<style>
+  @media (max-width: 1024px) {
+    .reviews-grid { grid-template-columns: repeat(2,1fr) !important; }
+  }
+  @media (max-width: 680px) {
+    .reviews-grid { grid-template-columns: 1fr !important; gap: 16px !important; }
+    .grid-3 { grid-template-columns: 1fr !important; gap: 32px !important; }
+  }
+</style>
